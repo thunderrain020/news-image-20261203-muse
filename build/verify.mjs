@@ -44,9 +44,13 @@ for (const n of renderedNums) {
   if (Number(n) < 10) continue;
   if (!factsText.includes(n)) fail(`orphan number ${n} in page, not in facts.json`);
 }
-// timeline references real stories
+// timeline references real stories, in strictly chronological order
 for (const t of facts.timeline) {
   if (!all.some((s) => s.n === t.story)) fail(`timeline story ${t.story} missing`);
+}
+const tlTimes = facts.timeline.map((t) => t.time);
+for (let i = 1; i < tlTimes.length; i++) {
+  if (tlTimes[i] <= tlTimes[i - 1]) fail(`timeline not chronological: ${tlTimes[i - 1]} then ${tlTimes[i]}`);
 }
 // map pins: every pin circle in the page must sit inside the 312x132 viewBox
 // and no two pin centres may be closer than 12.5px (r=6.5 circles must not overlap)

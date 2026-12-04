@@ -153,9 +153,9 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .briefs-head span{font-size:10.5px;color:#64748B}
 .bcols{display:flex;gap:8px}
 .bcol{width:328px}
-.brief{font-size:12px;line-height:1.32;padding:0.25px 0;white-space:nowrap;overflow:hidden}
+.brief{font-size:12px;line-height:1.32;padding:0.25px 0;white-space:nowrap;overflow:hidden;color:#111827}
 .brief .bnum{color:#B22222;font-weight:bold}
-.brief .bsrc{color:#64748B;font-style:italic}
+.brief .bsrc{color:#4B5563;font-style:italic}
 .bpill{color:#FFF;font-size:8.5px;font-weight:bold;padding:1px 5px}
 .datecheck{margin:4px 8px 0;height:34px;border:1.5px solid #B91C1C;background:#FEF2F2;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:10px;overflow:hidden;white-space:nowrap}
 .datecheck .dpill{background:#B91C1C;color:#FFF;font-weight:bold;padding:3px 8px;font-size:10.5px;flex:0 0 auto}
@@ -173,7 +173,7 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
       <div class="lead-head">${esc(lead.headline)}</div>
       <div class="chart">${leadSegs.map((s, i) => `<div style="width:${s.w}%;background:${segColors[i]}">${esc(s.label)}</div>`).join('')}</div>
       <div class="verify">${esc(lead.verify_line)}</div>
-      <div class="why"><b>WHY IT MATTERS</b> — ${esc(lead.why)}</div>
+      <div class="why">${esc(lead.why)}</div>
       <div class="lead-foot">${esc(lead.time)} · ${esc(lead.outlets)}</div>
     </div>
   </div>
