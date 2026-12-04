@@ -15,7 +15,7 @@ const fail = (m) => errors.push(m);
 
 const all = [facts.lead, ...facts.cards, ...facts.briefs];
 const total = 1 + facts.cards.length + facts.briefs.length;
-if (total !== 42) fail(`total stories ${total} != 42`);
+if (total !== 43) fail(`total stories ${total} != 43`);
 if (facts.cards.length !== 12) fail(`cards ${facts.cards.length} != 12`);
 if (facts.briefs.length < 27 || facts.briefs.length > 31) fail(`briefs ${facts.briefs.length} not in 27-31`);
 if (facts.meta.total_stories !== total) fail('meta.total_stories mismatch');
