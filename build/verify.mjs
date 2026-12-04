@@ -66,7 +66,7 @@ for (let i = 0; i < pins.length; i++) for (let j = i + 1; j < pins.length; j++) 
 }
 // entry.png gates
 const png = statSync(join(ROOT, 'entry.png'));
-if (png.size > 1048576) fail(`entry.png ${png.size} bytes > 1048576`);
+if (png.size > 524288) fail(`entry.png ${png.size} bytes > 524288`);
 // in-page geometry report via headless Chrome
 const dom = execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=3000', '--dump-dom', 'file://' + join(ROOT, 'build', 'page.html')], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const m = dom.match(/<pre id="verify-json"[^>]*>([\s\S]*?)<\/pre>/);

@@ -39,7 +39,7 @@ function scene(type, w, h) {
     case 'elnino': return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${sky('#F2E3C8', '#E0B36A')}<circle cx="123" cy="28" r="20" fill="#4E7A96"/><path d="M108 20 Q123 12 138 20 Q146 28 138 36 Q123 44 108 36 Q100 28 108 20 Z" fill="#7FA8C9"/><path d="M104 28 Q123 22 142 28" stroke="#F5C542" stroke-width="2" fill="none"/><rect x="180" y="10" width="10" height="36" fill="#E8E8E8" stroke="#94A3B8"/><rect x="180" y="10" width="10" height="26" fill="#B22222"/><circle cx="185" cy="48" r="5" fill="#B22222"/></svg>`;
     case 'summit': return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${sky('#E8D9C8', '#C9A86B')}<rect x="86" y="18" width="74" height="34" fill="#8C2F2F"/><path d="M86 18 L123 6 L160 18 Z" fill="#A63A3A"/><rect x="112" y="34" width="22" height="18" fill="#14213D"/><path d="M112 34 Q123 26 134 34 L134 52 L112 52 Z" fill="#14213D"/><rect x="94" y="26" width="6" height="8" fill="#F5C542"/><rect x="146" y="26" width="6" height="8" fill="#F5C542"/><rect x="20" y="14" width="4" height="38" fill="#6B4429"/><path d="M24 14 L44 20 L24 26 Z" fill="#DE2910"/><rect x="222" y="14" width="4" height="38" fill="#6B4429"/><path d="M226 14 L206 20 L226 26 Z" fill="#14213D"/><path d="M30 44 L90 36 L120 42 L160 36 L216 44 L216 52 L30 52 Z" fill="#3E4A5A"/><rect x="60" y="28" width="126" height="8" fill="#2F3A48"/><circle cx="66" cy="26" r="3" fill="#F7F5EE"/><circle cx="78" cy="26" r="3" fill="#F7F5EE"/><circle cx="90" cy="26" r="3" fill="#F7F5EE"/></svg>`;
     case 'court': return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${sky('#E3DCC8', '#B7A67E')}<rect x="14" y="32" width="218" height="8" fill="#6B4429"/><rect x="14" y="40" width="218" height="12" fill="#4A3220"/><rect x="96" y="14" width="54" height="18" fill="#14213D"/><circle cx="123" cy="10" r="7" fill="#E8B98A"/><rect x="40" y="20" width="34" height="12" fill="#F7F5EE" stroke="#94A3B8"/><rect x="172" y="20" width="34" height="12" fill="#F7F5EE" stroke="#94A3B8"/><path d="M60 14 L78 8" stroke="#6B4429" stroke-width="3"/><rect x="76" y="6" width="16" height="8" fill="#8C6A4A"/></svg>`;
-    case 'mallstrike': return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${sky('#C7CFD9', '#8E99A8')}<rect x="24" y="58" width="190" height="82" fill="#6B7280"/><rect x="24" y="58" width="190" height="8" fill="#4B5563"/><rect x="36" y="74" width="24" height="18" fill="#1F2937"/><rect x="72" y="74" width="24" height="18" fill="#9CA3AF"/><rect x="108" y="74" width="24" height="18" fill="#1F2937"/><rect x="144" y="74" width="24" height="18" fill="#9CA3AF"/><rect x="180" y="74" width="24" height="18" fill="#1F2937"/><rect x="36" y="100" width="24" height="18" fill="#9CA3AF"/><rect x="72" y="100" width="24" height="18" fill="#1F2937"/><rect x="108" y="100" width="24" height="18" fill="#9CA3AF"/><rect x="144" y="100" width="24" height="18" fill="#1F2937"/><rect x="180" y="100" width="24" height="18" fill="#374151"/><path d="M150 58 L168 78 L186 58 L178 84 L160 78 L148 92 L138 74 Z" fill="#111827"/><circle cx="120" cy="40" r="14" fill="#9CA3AF" opacity="0.85"/><circle cx="140" cy="26" r="18" fill="#B6BEC9" opacity="0.8"/><circle cx="162" cy="40" r="13" fill="#9CA3AF" opacity="0.85"/><path d="M24 140 L48 124 L72 140 Z" fill="#4B5563"/><path d="M72 140 L96 126 L120 140 Z" fill="#4B5563"/><path d="M120 140 L150 122 L180 140 Z" fill="#4B5563"/><path d="M180 140 L204 128 L214 140 Z" fill="#4B5563"/><circle cx="44" cy="152" r="9" fill="#EF4444" opacity="0.35"/><circle cx="44" cy="152" r="5" fill="#EF4444"/><circle cx="62" cy="152" r="9" fill="#3B82F6" opacity="0.35"/><circle cx="62" cy="152" r="5" fill="#3B82F6"/><circle cx="80" cy="152" r="9" fill="#EF4444" opacity="0.35"/><circle cx="80" cy="152" r="5" fill="#EF4444"/><rect x="150" y="8" width="124" height="22" rx="3" fill="#B22222"/><text x="212" y="24" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Arial">4 DEAD · 26 HURT</text></svg>`;
+    case 'mallstrike': return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${sky('#C7CFD9', '#8E99A8')}<rect x="24" y="58" width="190" height="82" fill="#6B7280"/><rect x="24" y="58" width="190" height="8" fill="#4B5563"/><rect x="36" y="74" width="24" height="18" fill="#1F2937"/><rect x="72" y="74" width="24" height="18" fill="#9CA3AF"/><rect x="108" y="74" width="24" height="18" fill="#1F2937"/><rect x="144" y="74" width="24" height="18" fill="#9CA3AF"/><rect x="180" y="74" width="24" height="18" fill="#1F2937"/><rect x="36" y="100" width="24" height="18" fill="#9CA3AF"/><rect x="72" y="100" width="24" height="18" fill="#1F2937"/><rect x="108" y="100" width="24" height="18" fill="#9CA3AF"/><rect x="144" y="100" width="24" height="18" fill="#1F2937"/><rect x="180" y="100" width="24" height="18" fill="#374151"/><path d="M168 46 L178 62 L196 56 L184 72 L196 84 L176 84 L170 100 L162 84 L144 88 L154 72 L140 64 L160 60 Z" fill="#E07B39"/><path d="M150 58 L168 78 L186 58 L178 84 L160 78 L148 92 L138 74 Z" fill="#111827"/><circle cx="120" cy="40" r="14" fill="#9CA3AF" opacity="0.85"/><circle cx="140" cy="26" r="18" fill="#B6BEC9" opacity="0.8"/><circle cx="162" cy="40" r="13" fill="#9CA3AF" opacity="0.85"/><path d="M156 58 L162 36 L168 48 L174 30 L180 58 Z" fill="#E07B39"/><path d="M163 58 L168 42 L173 58 Z" fill="#F5C542"/><path d="M24 140 L48 124 L72 140 Z" fill="#4B5563"/><path d="M72 140 L96 126 L120 140 Z" fill="#4B5563"/><path d="M120 140 L150 122 L180 140 Z" fill="#4B5563"/><path d="M180 140 L204 128 L214 140 Z" fill="#4B5563"/><circle cx="44" cy="152" r="9" fill="#EF4444" opacity="0.35"/><circle cx="44" cy="152" r="5" fill="#EF4444"/><circle cx="62" cy="152" r="9" fill="#3B82F6" opacity="0.35"/><circle cx="62" cy="152" r="5" fill="#3B82F6"/><circle cx="80" cy="152" r="9" fill="#EF4444" opacity="0.35"/><circle cx="80" cy="152" r="5" fill="#EF4444"/><rect x="150" y="8" width="124" height="22" rx="3" fill="#B22222"/><text x="212" y="24" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Arial">4 DEAD · 26 HURT</text><rect x="30" y="42" width="48" height="16" rx="2" fill="#14213D"/><text x="54" y="54" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Arial">MALL</text></svg>`;
     default: return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#DCE3EC"/></svg>`;
   }
 }
@@ -82,7 +82,7 @@ const segColors = ['#14213D', '#B22222'];
 
 const cardHTML = facts.cards.map((c) => `
 <div class="card">
-  <div class="art">${scene(c.scene, 244, 58)}
+  <div class="art">${scene(c.scene, 244, 44)}
     <span class="badge-num">${c.n}</span>
     <span class="pill" style="background:${sureColor[c.how_sure]}">${c.how_sure}</span>
     <span class="callout">${esc(c.callout)}</span>
@@ -108,13 +108,13 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,sans-serif;color:#0F172A;overflow:hidden}
 .strip{height:20px;background:#14213D;color:#F8FAFC;font-size:10.5px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;padding:0 10px;letter-spacing:.4px}
-.mast{height:42px;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:bold;color:#14213D;letter-spacing:.5px}
-.subdeck{height:20px;display:flex;align-items:center;justify-content:center;color:#991B1B;font-size:13.5px;font-weight:bold;font-style:italic}
-.timeline{margin:2px 8px 0;height:22px;border-top:1px solid #94A3B8;border-bottom:1px solid #94A3B8;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:10.5px;overflow:hidden;white-space:nowrap}
+.mast{height:40px;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:bold;color:#14213D;letter-spacing:.5px}
+.subdeck{height:18px;display:flex;align-items:center;justify-content:center;color:#991B1B;font-size:13.5px;font-weight:bold;font-style:italic}
+.timeline{margin:2px 8px 0;height:20px;border-top:1px solid #94A3B8;border-bottom:1px solid #94A3B8;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:10.5px;overflow:hidden;white-space:nowrap}
 .timeline .tpill{background:#14213D;color:#FFF;font-weight:bold;padding:2px 7px;font-size:10.5px}
 .timeline .tl b{color:#B22222}
 .timeline .tsep{color:#94A3B8}
-.row1{display:flex;gap:8px;margin:4px 8px 0;height:196px}
+.row1{display:flex;gap:8px;margin:4px 8px 0;height:190px}
 .lead{width:688px;border:1.5px solid #14213D;background:#FFF;display:flex}
 .lead-art{width:280px;flex:0 0 280px;border-right:1px solid #CBD5E1;position:relative}
 .lead-art svg{display:block}
@@ -135,25 +135,25 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .map-head span{color:#64748B;font-size:10px}
 .map-key{font-size:10px;line-height:1.45;color:#334155;padding:2px 3px 0;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,246px);gap:4px 8px;margin:6px 8px 0}
-.card{height:146px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
-.art{height:58px;position:relative}
+.card{height:144px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
+.art{height:44px;position:relative}
 .art svg{display:block}
 .badge-num{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:#14213D;color:#FFF;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .pill{position:absolute;top:5px;left:26px;color:#FFF;font-size:8.5px;font-weight:bold;padding:2px 6px}
-.callout{position:absolute;top:5px;right:4px;background:#14213D;color:#FFF;font-size:10px;font-weight:bold;padding:2px 6px}
+.callout{position:absolute;top:5px;right:4px;background:#14213D;color:#FFF;font-size:10px;font-weight:bold;padding:2px 6px;letter-spacing:0.02em}
 .card-body{padding:4px 7px 0}
 .kicker{color:#B22222;font-size:10.5px;font-weight:bold;text-transform:uppercase}
-.headline{font-size:14px;font-weight:bold;line-height:1.15;margin-top:2px;color:#0F172A}
-.stat{color:#991B1B;font-size:11.5px;font-weight:bold;letter-spacing:-0.4px;margin-top:2px;white-space:nowrap;overflow:hidden}
+.headline{font-size:16px;font-weight:bold;line-height:1.15;margin-top:2px;color:#0F172A}
+.stat{color:#991B1B;font-size:12px;font-weight:bold;letter-spacing:-0.4px;margin-top:2px;white-space:nowrap;overflow:hidden}
 .stat b{color:#0F172A}
 .foot{font-size:10.5px;color:#475569;margin-top:2px}
-.briefs{margin:6px 8px 0;height:194px;border-top:1.5px solid #14213D}
+.briefs{margin:6px 8px 0;height:212px;border-top:1.5px solid #14213D}
 .briefs-head{display:flex;gap:10px;align-items:baseline;padding:4px 0 5px}
 .briefs-head b{font-size:12px;color:#14213D}
 .briefs-head span{font-size:10.5px;color:#64748B}
 .bcols{display:flex;gap:8px}
 .bcol{width:328px}
-.brief{font-size:12px;line-height:1.32;padding:0.25px 0;white-space:nowrap;overflow:hidden;color:#111827}
+.brief{font-size:12.8px;line-height:1.38;padding:0;white-space:nowrap;overflow:hidden;color:#111827;letter-spacing:-0.3px}
 .brief .bnum{color:#B22222;font-weight:bold}
 .brief .bsrc{color:#4B5563;font-style:italic}
 .bpill{color:#FFF;font-size:8.5px;font-weight:bold;padding:1px 5px}
@@ -167,7 +167,7 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 <div class="timeline"><span class="tpill">THURSDAY IN UTC</span>${timelineHTML}</div>
 <div class="row1">
   <div class="lead">
-    <div class="lead-art">${scene(lead.scene, 278, 192)}<span class="badge-num" style="width:22px;height:22px;font-size:13px">1</span><div class="lead-cap">${esc(lead.caption)}</div></div>
+    <div class="lead-art">${scene(lead.scene, 278, 186)}<span class="badge-num" style="width:22px;height:22px;font-size:13px">1</span><div class="lead-cap">${esc(lead.caption)}</div></div>
     <div class="lead-body">
       <div class="lead-top"><span class="lead-kick">${esc(lead.kicker)}</span><span class="lead-sure">${lead.how_sure}</span></div>
       <div class="lead-head">${esc(lead.headline)}</div>
@@ -215,7 +215,7 @@ window.addEventListener('load', () => {
   });
   // brief single line: scrollHeight must be one line
   q('.brief').forEach((el) => {
-    if (el.scrollHeight > 18) errors.push('BRIEF WRAPS: ' + el.textContent.slice(0, 50));
+    if (el.scrollHeight > 20) errors.push('BRIEF WRAPS: ' + el.textContent.slice(0, 50));
   });
   // page height + footer
   const legend = document.getElementById('legend');
@@ -235,4 +235,4 @@ window.addEventListener('load', () => {
 writeFileSync(join(ROOT, 'build', 'page.html'), html);
 execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1024,1024', '--screenshot=' + join(ROOT, 'entry.png'), 'file://' + join(ROOT, 'build', 'page.html')], { stdio: 'inherit' });
 const st = statSync(join(ROOT, 'entry.png'));
-console.log(`rendered entry.png ${st.size} bytes (limit 1048576)`);
+console.log(`rendered entry.png ${st.size} bytes (limit 524288)`);
