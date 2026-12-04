@@ -69,7 +69,7 @@ const m = dom.match(/<pre id="verify-json"[^>]*>([\s\S]*?)<\/pre>/);
 if (!m) fail('no in-page verify report found');
 else {
   const rep = JSON.parse(m[1]);
-  console.log(`in-page: bodyHeight=${rep.bodyHeight} footerBottom=${rep.footerBottom} errors=${rep.errors.length}`);
+  console.log(`in-page: bodyHeight=${rep.bodyHeight} footerBottom=${rep.footerBottom} briefGap=${rep.briefGap}px errors=${rep.errors.length}`);
   for (const e of rep.errors) fail(e);
 }
 if (errors.length) {

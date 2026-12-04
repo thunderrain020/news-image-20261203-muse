@@ -153,7 +153,7 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .briefs-head span{font-size:10.5px;color:#64748B}
 .bcols{display:flex;gap:8px}
 .bcol{width:328px}
-.brief{font-size:12px;line-height:1.32;padding:0.5px 0;white-space:nowrap;overflow:hidden}
+.brief{font-size:12px;line-height:1.32;padding:0.25px 0;white-space:nowrap;overflow:hidden}
 .brief .bnum{color:#B22222;font-weight:bold}
 .brief .bsrc{color:#64748B;font-style:italic}
 .bpill{color:#FFF;font-size:8.5px;font-weight:bold;padding:1px 5px}
@@ -222,7 +222,12 @@ window.addEventListener('load', () => {
   const lb = legend.getBoundingClientRect();
   if (document.body.scrollHeight > 1024) errors.push('PAGE HEIGHT ' + document.body.scrollHeight);
   if (lb.bottom > 1020) errors.push('FOOTER BOTTOM ' + lb.bottom);
-  document.getElementById('verify-json').textContent = JSON.stringify({ errors, bodyHeight: document.body.scrollHeight, footerBottom: lb.bottom });
+  // breathing room: last brief row to DATE CHECK banner
+  const dc = document.querySelector('.datecheck');
+  const briefBottoms = q('.brief').map((el) => el.getBoundingClientRect().bottom);
+  const briefGap = dc.getBoundingClientRect().top - Math.max(...briefBottoms);
+  if (briefGap < 8) errors.push('BRIEF GAP ' + briefGap.toFixed(1) + 'px < 8px');
+  document.getElementById('verify-json').textContent = JSON.stringify({ errors, bodyHeight: document.body.scrollHeight, footerBottom: lb.bottom, briefGap: Math.round(briefGap * 10) / 10 });
 });
 </script>
 </body></html>`;
