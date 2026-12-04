@@ -48,6 +48,18 @@ for (const n of renderedNums) {
 for (const t of facts.timeline) {
   if (!all.some((s) => s.n === t.story)) fail(`timeline story ${t.story} missing`);
 }
+// map pins: every pin circle in the page must sit inside the 312x132 viewBox
+// and no two pin centres may be closer than 12.5px (r=6.5 circles must not overlap)
+const pinRe = /<circle cx="([\d.]+)" cy="([\d.]+)" r="6\.5"/g;
+const pins = [...page.matchAll(pinRe)].map((m) => [parseFloat(m[1]), parseFloat(m[2])]);
+if (pins.length !== 13) fail(`map pins ${pins.length} != 13`);
+for (const [x, y] of pins) {
+  if (x < 6.5 || x > 305.5 || y < 6.5 || y > 125.5) fail(`map pin (${x},${y}) outside viewBox`);
+}
+for (let i = 0; i < pins.length; i++) for (let j = i + 1; j < pins.length; j++) {
+  const d = Math.hypot(pins[i][0] - pins[j][0], pins[i][1] - pins[j][1]);
+  if (d < 12.5) fail(`map pins ${i + 1} and ${j + 1} overlap (dist ${d.toFixed(1)}px)`);
+}
 // entry.png gates
 const png = statSync(join(ROOT, 'entry.png'));
 if (png.size > 1048576) fail(`entry.png ${png.size} bytes > 1048576`);
