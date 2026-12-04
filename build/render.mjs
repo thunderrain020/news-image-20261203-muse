@@ -6,6 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { feature } from 'topojson-client';
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(ROOT, 'build', 'facts.json'), 'utf8'));
@@ -41,34 +43,22 @@ function scene(type, w, h) {
   }
 }
 
-// ---- World map: accurate continent outlines, pins projected from facts lat/lon ----
-// Equirectangular projection: x = ((lon + 180) / 360) * 312, y = ((90 - lat) / 180) * 132.
-// LAND polygons are hand-plotted coastline points in that projection.
-const LAND = {
-  northAmerica: '10.4,17.6 21.7,13.9 34.7,14.7 47.7,14.7 60.7,16.1 73.7,20.5 82.3,20.5 86.7,22 95.3,23.5 104,25.7 110.1,30.1 104,33 99.7,33.7 95.3,35.2 91,37.4 90.1,40.3 85.8,43.3 85.8,46.9 83.2,44 78,50.6 73.7,52.1 69.3,52.8 65,51.3 62.4,48.4 58.9,45.5 56.3,44 52,41.1 50.3,38.9 48.5,35.2 48.5,30.8 45.1,27.9 41.6,24.9 36.4,22 30.3,22 21.7,23.5 15.6,25.7 10.4,22',
-  greenland: '117,22 125.7,18.4 134.3,14.7 138.7,11.7 130,10.3 112.7,11.7 108.3,14.7 105.7,19.1 112.7,22',
-  southAmerica: '91,57.9 97.1,57.9 102.3,58.7 108.3,61.6 112.7,66 117.9,68.2 125.7,71.9 123.1,77 121.3,82.1 114.4,86.5 108.3,91.7 104,95.3 99.7,99 99.7,104.1 95.3,105.6 92.7,102.7 92.7,95.3 93.6,88 95.3,80.7 91,77 88.4,69.7 86.7,66 88.4,62.3',
-  europe: '148.2,34.5 154.3,30.8 156,28.6 160.3,27.1 162.9,24.2 166.4,23.5 171.6,24.9 174.2,22.7 176.8,22 180.3,20.5 182,19.1 182,14.7 186.3,16.1 190.7,16.1 190.7,22 189,25.7 186.3,29.3 183.7,32.2 180.3,33 176.8,35.2 175.1,36.7 172.5,35.2 169,33.7 166.4,33.7 162.9,33.7 158.6,34.5 156,36.7 154.3,38.9 150.8,39.6 148.2,38.1',
-  uk: '151.7,29.3 153.4,27.1 155.1,26.4 153.4,23.5 150.8,24.2',
-  africa: '150.8,40.3 164.7,38.9 173.3,42.5 183.7,43.3 186.3,45.5 189,49.9 193.3,57.2 200.2,57.9 197.7,62.3 192.4,67.5 190.7,73.3 186.3,79.2 183.7,86.5 177.7,90.9 172.5,91.7 169,85.8 166.4,79.2 167.3,73.3 163.8,66.7 163.8,63.1 159.5,61.6 149.1,62.3 144.7,59.4 141.3,57.2 141.3,51.3 143,46.2 147.3,43.3',
-  arabia: '186.3,44.7 193.3,44.7 197.7,45.5 203.7,46.9 207.1,49.9 203.7,53.5 197.7,55 193.3,56.5 189.9,55 186.3,51.3',
-  india: '215,49.1 218.4,51.3 222.7,60.1 225.3,56.5 232.3,49.9 235.7,50.6 233.1,46.9 229.7,45.5 223.6,44 218.4,45.5',
-  asia: '182,14.7 195,16.1 208,14.7 225.3,12.5 242.7,11.7 260,12.5 277.3,13.2 294.7,14.7 310.3,17.6 303.3,22 296.4,24.9 291.2,27.9 286,22.7 279.1,25.7 277.3,29.3 273.9,33 269.5,35.2 267.8,40.3 265.2,38.1 263.5,36.7 261.7,38.1 260,41.1 258.3,44 253.1,47.7 249.6,51.3 247,52.8 242.7,54.3 240.1,55 237.5,53.5 235.7,50.6 233.1,49.9 232.3,47.7 229.7,46.2 225.3,45.5 221,44 216.7,42.5 212.3,41.8 208,40.3 203.7,39.6 199.3,38.9 195,38.1 192.4,36.7 188.9,36.7 186.3,38.1 183.7,38.1 182,36.7 180.3,35.2 182,33 182,29.3 183.7,25.7 186.3,22 183.7,18.4',
-  japan: '268.7,43.3 271.3,41.1 274.7,40.3 277.3,38.1 278.2,35.2 280.8,33.7 278.2,33 276.5,36.7 273,41.8',
-  sumatra: '238.3,62.3 242.7,66 247.9,70.4 243.5,68.9 240.1,64.5',
-  borneo: '250.5,65.3 253.9,63.1 257.4,66.7 259.1,68.2 255.7,68.9 251.3,68.2',
-  java: '247,70.4 251.3,71.1 254.7,71.9 251.3,71.9 247,71.1',
-  newGuinea: '269.5,66.7 273.9,67.5 278.2,68.2 282.5,70.4 286,72.6 281.7,71.9 275.6,71.9 270.4,68.9',
-  australia: '253.9,82.1 261.7,76.3 270.4,74.8 279.1,74.1 282.5,79.9 286,82.1 288.6,85.8 286,93.1 277.3,93.9 270.4,89.5 263.5,90.2 255.7,91.7',
-  tasmania: '283.4,96.1 285.1,97.5 282.5,97.5',
-};
-// Minimal collision-avoidance nudges (dx, dy in px, all <= 8px) for close pairs only.
-const NUDGE = { 1: [3, -4], 2: [-2, 4], 4: [4, -4], 5: [-3, 3], 7: [2, 1], 12: [-7, -1], 13: [-1, -4] };
-function project(lat, lon) { return [((lon + 180) / 360) * 312, ((90 - lat) / 180) * 132]; }
+// ---- World map: real Natural Earth 110m coastlines via d3-geo ----
+// One projection renders the land AND every pin, so pins sit on true geography.
+// land-110m is one MultiPolygon (125 polygons); drop the 8 Antarctic ones so the
+// inhabited world fills the frame instead of the pole compressing it (scale 42.8 -> 51.0).
+const landTopo = JSON.parse(readFileSync(new URL('./node_modules/world-atlas/land-110m.json', import.meta.url), 'utf8'));
+const landGeo = feature(landTopo, landTopo.objects.land);
+const landGeom = landGeo.type === 'FeatureCollection' ? landGeo.features[0].geometry : landGeo.geometry;
+const landNoAnt = { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: landGeom.coordinates.filter((poly) => poly.flat(1).some((c) => c[1] > -60)) } };
+const projection = geoNaturalEarth1().fitExtent([[6, 6], [306, 126]], landNoAnt);
+const landPath = geoPath(projection)(landNoAnt);
+// Minimal collision-avoidance nudges (dx, dy in px, all <= 7px) for close pairs only,
+// recomputed for the Natural Earth projection (true pins: 1/2 6.3px, 4/5 3.0px, 12/13 7.7px).
+const NUDGE = { 1: [4, -5], 2: [2, 6], 3: [3, -3], 4: [5, -3], 5: [-5, 3], 9: [-3, 3], 12: [-4, -4], 13: [2, -5] };
 function mapSVG() {
-  const land = Object.values(LAND).map((pts) => `<polygon points="${pts}" fill="#C8D5C3" stroke="#64748B" stroke-width="0.8" stroke-linejoin="round"/>`).join('');
   const pins = [facts.lead, ...facts.cards].map((s) => {
-    const [tx, ty] = project(s.lat, s.lon);
+    const [tx, ty] = projection([s.lon, s.lat]);
     const [dx, dy] = NUDGE[s.n] || [0, 0];
     const x = Math.round((tx + dx) * 10) / 10, y = Math.round((ty + dy) * 10) / 10;
     const fill = s.n === 1 ? '#B22222' : '#14213D';
@@ -77,7 +67,7 @@ function mapSVG() {
   }).join('');
   return `<svg viewBox="0 0 312 132" width="302" height="128" style="display:block;margin:0 auto">
 <rect width="312" height="132" fill="#EAF1F6"/>
-${land}
+<path d="${landPath}" fill="#C8D5C3" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
 ${pins}</svg>`;
 }
 
