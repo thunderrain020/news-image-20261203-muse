@@ -20,7 +20,7 @@ for (const s of all) { regions.add(s.region); fields.add(s.field); }
 const N = all.length, R = regions.size, K = fields.size;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const sureColor = { OFFICIAL: '#1E3A8A', CONFIRMED: '#15803D', REPORTED: '#B45309', CLAIM: '#B91C1C' };
+const sureColor = { OFFICIAL: '#1E3A8A', CONFIRMED: '#15803D', REPORTED: '#B45309', CLAIM: '#B91C1C', FORECAST: '#0F766E' };
 
 // ---- SVG scenes (one distinct drawing per story) ----
 function scene(type, w, h) {
@@ -81,7 +81,7 @@ const segColors = ['#14213D', '#B22222'];
 
 const cardHTML = facts.cards.map((c) => `
 <div class="card">
-  <div class="art">${scene(c.scene, 244, 52)}
+  <div class="art">${scene(c.scene, 244, 58)}
     <span class="badge-num">${c.n}</span>
     <span class="pill" style="background:${sureColor[c.how_sure]}">${c.how_sure}</span>
     <span class="callout">${esc(c.callout)}</span>
@@ -113,7 +113,7 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .timeline .tpill{background:#14213D;color:#FFF;font-weight:bold;padding:2px 7px;font-size:10.5px}
 .timeline .tl b{color:#B22222}
 .timeline .tsep{color:#94A3B8}
-.row1{display:flex;gap:8px;margin:4px 8px 0;height:202px}
+.row1{display:flex;gap:8px;margin:4px 8px 0;height:196px}
 .lead{width:688px;border:1.5px solid #14213D;background:#FFF;display:flex}
 .lead-art{width:280px;flex:0 0 280px;border-right:1px solid #CBD5E1;position:relative}
 .lead-art svg{display:block}
@@ -123,30 +123,30 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .lead-kick{color:#B22222;font-size:11px;font-weight:bold}
 .lead-sure{background:${sureColor[lead.how_sure]};color:#FFF;font-size:10px;font-weight:bold;padding:2px 7px}
 .lead-head{font-family:Georgia,serif;font-size:23px;font-weight:bold;line-height:1.15;margin-top:5px;color:#0F172A}
-.chart{display:flex;height:22px;margin-top:6px;border:1px solid #14213D}
-.chart div{display:flex;align-items:center;justify-content:center;color:#FFF;font-size:10px;font-weight:bold;overflow:hidden;white-space:nowrap}
+.chart{display:flex;height:24px;margin-top:6px;border:1px solid #14213D}
+.chart div{display:flex;align-items:center;justify-content:center;color:#FFF;font-size:11.5px;font-weight:bold;letter-spacing:0.2px;overflow:hidden;white-space:nowrap}
 .verify{color:#991B1B;font-size:12px;font-weight:bold;margin-top:5px}
 .why{font-size:11.5px;line-height:1.3;margin-top:4px}
-.lead-foot{margin-top:auto;font-size:10.5px;color:#475569}
+.lead-foot{margin-top:auto;font-size:11px;color:#475569}
 .map{width:312px;border:1px solid #94A3B8;background:#FFF;padding:5px 4px 3px}
 .map-head{display:flex;justify-content:space-between;font-size:11px;padding:0 2px}
 .map-head b{color:#B22222}
 .map-head span{color:#64748B;font-size:10px}
 .map-key{font-size:10px;line-height:1.45;color:#334155;padding:2px 3px 0;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,246px);gap:4px 8px;margin:6px 8px 0}
-.card{height:140px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
-.art{height:52px;position:relative}
+.card{height:146px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
+.art{height:58px;position:relative}
 .art svg{display:block}
 .badge-num{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:#14213D;color:#FFF;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .pill{position:absolute;top:5px;left:26px;color:#FFF;font-size:8.5px;font-weight:bold;padding:2px 6px}
 .callout{position:absolute;top:5px;right:4px;background:#14213D;color:#FFF;font-size:10px;font-weight:bold;padding:2px 6px}
 .card-body{padding:4px 7px 0}
-.kicker{color:#B22222;font-size:10px;font-weight:bold;text-transform:uppercase}
+.kicker{color:#B22222;font-size:10.5px;font-weight:bold;text-transform:uppercase}
 .headline{font-size:14px;font-weight:bold;line-height:1.15;margin-top:2px;color:#0F172A}
-.stat{color:#991B1B;font-size:11px;font-weight:bold;margin-top:2px;white-space:nowrap;overflow:hidden}
+.stat{color:#991B1B;font-size:11.5px;font-weight:bold;letter-spacing:-0.4px;margin-top:2px;white-space:nowrap;overflow:hidden}
 .stat b{color:#0F172A}
-.foot{font-size:10px;color:#475569;margin-top:2px}
-.briefs{margin:6px 8px 0;height:200px;border-top:1.5px solid #14213D}
+.foot{font-size:10.5px;color:#475569;margin-top:2px}
+.briefs{margin:6px 8px 0;height:194px;border-top:1.5px solid #14213D}
 .briefs-head{display:flex;gap:10px;align-items:baseline;padding:4px 0 5px}
 .briefs-head b{font-size:12px;color:#14213D}
 .briefs-head span{font-size:10.5px;color:#64748B}
@@ -166,14 +166,14 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 <div class="timeline"><span class="tpill">THURSDAY IN UTC</span>${timelineHTML}</div>
 <div class="row1">
   <div class="lead">
-    <div class="lead-art">${scene(lead.scene, 278, 198)}<span class="badge-num" style="width:22px;height:22px;font-size:13px">1</span><div class="lead-cap">${esc(lead.caption)}</div></div>
+    <div class="lead-art">${scene(lead.scene, 278, 192)}<span class="badge-num" style="width:22px;height:22px;font-size:13px">1</span><div class="lead-cap">${esc(lead.caption)}</div></div>
     <div class="lead-body">
       <div class="lead-top"><span class="lead-kick">${esc(lead.kicker)}</span><span class="lead-sure">${lead.how_sure}</span></div>
       <div class="lead-head">${esc(lead.headline)}</div>
       <div class="chart">${leadSegs.map((s, i) => `<div style="width:${s.w}%;background:${segColors[i]}">${s.value.toLocaleString('en-US')} (${s.pct}%)</div>`).join('')}</div>
       <div class="verify">${esc(lead.verify_line)}</div>
       <div class="why"><b>WHY IT MATTERS</b> — ${esc(lead.why)}</div>
-      <div class="lead-foot">${esc(lead.time)} · ${esc(lead.outlets)} · Toll now ${lead.toll_total.toLocaleString('en-US')}</div>
+      <div class="lead-foot">${esc(lead.time)} · ${esc(lead.outlets)}</div>
     </div>
   </div>
   <div class="map">
@@ -188,7 +188,7 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
   <div class="bcols">${briefColHTML}</div>
 </div>
 <div class="datecheck"><span class="dpill">DATE CHECK</span><span>Not Thursday 3 December news, so left out: ${esc(excludedText)}</span></div>
-<div class="legend" id="legend"><span>OFFICIAL = authority count · CONFIRMED = 2+ outlets · REPORTED = 1 outlet · CLAIM = one side only</span><span>times UTC · drawings made in code</span></div>
+<div class="legend" id="legend"><span>OFFICIAL = authority count · CONFIRMED = 2+ outlets · REPORTED = 1 outlet · CLAIM = one side only · FORECAST = agency outlook</span><span>times UTC · drawings made in code</span></div>
 <script type="application/json" id="facts">${JSON.stringify(facts)}</script>
 <pre id="verify-json" style="display:none"></pre>
 <script>
