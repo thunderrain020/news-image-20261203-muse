@@ -82,7 +82,7 @@ const segColors = ['#14213D', '#B22222'];
 
 const cardHTML = facts.cards.map((c) => `
 <div class="card">
-  <div class="art">${scene(c.scene, 244, 44)}
+  <div class="art">${scene(c.scene, 244, 54)}
     <span class="badge-num">${c.n}</span>
     <span class="pill" style="background:${sureColor[c.how_sure]}">${c.how_sure}</span>
     <span class="callout">${esc(c.callout)}</span>
@@ -135,25 +135,25 @@ body{width:1024px;height:1024px;background:#F7F5EE;font-family:Arial,Helvetica,s
 .map-head span{color:#64748B;font-size:10px}
 .map-key{font-size:10px;line-height:1.45;color:#334155;padding:2px 3px 0;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,246px);gap:4px 8px;margin:6px 8px 0}
-.card{height:144px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
-.art{height:44px;position:relative}
+.card{height:146px;border:1px solid #94A3B8;background:#FFF;overflow:hidden}
+.art{height:54px;position:relative}
 .art svg{display:block}
 .badge-num{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:#14213D;color:#FFF;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .pill{position:absolute;top:5px;left:26px;color:#FFF;font-size:8.5px;font-weight:bold;padding:2px 6px}
 .callout{position:absolute;top:5px;right:4px;background:#14213D;color:#FFF;font-size:10px;font-weight:bold;padding:2px 6px;letter-spacing:0.02em}
 .card-body{padding:4px 7px 0}
 .kicker{color:#B22222;font-size:10.5px;font-weight:bold;text-transform:uppercase}
-.headline{font-size:16px;font-weight:bold;line-height:1.15;margin-top:2px;color:#0F172A}
-.stat{color:#991B1B;font-size:12px;font-weight:bold;letter-spacing:-0.4px;margin-top:2px;white-space:nowrap;overflow:hidden}
+.headline{font-size:15px;font-weight:bold;line-height:1.13;margin-top:2px;color:#0F172A}
+.stat{color:#991B1B;font-size:11.5px;font-weight:bold;letter-spacing:-0.4px;margin-top:2px;white-space:nowrap;overflow:hidden}
 .stat b{color:#0F172A}
 .foot{font-size:10.5px;color:#475569;margin-top:2px}
-.briefs{margin:6px 8px 0;height:212px;border-top:1.5px solid #14213D}
+.briefs{margin:6px 8px 0;height:198px;border-top:1.5px solid #14213D}
 .briefs-head{display:flex;gap:10px;align-items:baseline;padding:4px 0 5px}
 .briefs-head b{font-size:12px;color:#14213D}
 .briefs-head span{font-size:10.5px;color:#64748B}
 .bcols{display:flex;gap:8px}
 .bcol{width:328px}
-.brief{font-size:12.8px;line-height:1.38;padding:0;white-space:nowrap;overflow:hidden;color:#111827;letter-spacing:-0.3px}
+.brief{font-size:12.2px;line-height:1.33;padding:0;white-space:nowrap;overflow:hidden;color:#111827;letter-spacing:-0.3px}
 .brief .bnum{color:#B22222;font-weight:bold}
 .brief .bsrc{color:#4B5563;font-style:italic}
 .bpill{color:#FFF;font-size:8.5px;font-weight:bold;padding:1px 5px}
